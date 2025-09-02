@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/flappy-bird-game/static/css/main.a708cd8d.css",
+    "main.js": "/flappy-bird-game/static/js/main.7067fc6f.js",
+    "static/js/453.9262c6d2.chunk.js": "/flappy-bird-game/static/js/453.9262c6d2.chunk.js",
+    "index.html": "/flappy-bird-game/index.html",
+    "main.a708cd8d.css.map": "/flappy-bird-game/static/css/main.a708cd8d.css.map",
+    "main.7067fc6f.js.map": "/flappy-bird-game/static/js/main.7067fc6f.js.map",
+    "453.9262c6d2.chunk.js.map": "/flappy-bird-game/static/js/453.9262c6d2.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.a708cd8d.css",
+    "static/js/main.7067fc6f.js"
+  ]
+}
