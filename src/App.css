@@ -1,38 +1,219 @@
 .App {
   text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+  background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+}
+
+.game-container {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 100%;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  color: #333;
+  margin: 0 0 10px 0;
+  font-size: 2.5em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.score {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #FF6B6B;
+  background: #FFE5E5;
+  padding: 10px 20px;
+  border-radius: 25px;
+  display: inline-block;
+}
+
+.game-area {
+  position: relative;
+  width: 400px;
+  height: 500px;
+  margin: 0 auto;
+  background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 100%);
+  border: 3px solid #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bird {
+  position: absolute;
+  left: 50px;
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #FFD700 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 3px solid #E55A00;
+  z-index: 10;
+  transition: top 0.1s ease;
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.3), 2px 2px 4px rgba(255,255,255,0.3);
+}
+
+/* Angry bird eyes */
+.bird::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Angry bird pupils */
+.bird::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 4px;
+  height: 4px;
+  background: #000000;
+  border-radius: 50%;
+}
+
+/* Angry bird eyebrows */
+.bird .eyebrow {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  width: 12px;
+  height: 3px;
+  background: #8B0000;
+  border-radius: 2px;
+  transform: rotate(-15deg);
+  box-shadow: 0 0 3px rgba(139,0,0,0.8);
+}
+
+/* Angry bird beak */
+.bird .beak {
+  position: absolute;
+  top: 15px;
+  right: -5px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid #FF8C00;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.3));
+}
+
+.pipe {
+  position: absolute;
+  width: 50px;
+  background: linear-gradient(to bottom, #228B22 0%, #32CD32 100%);
+  border: 2px solid #006400;
+  border-radius: 5px;
+}
+
+.top-pipe {
+  top: 0;
+  border-bottom: none;
+}
+
+.bottom-pipe {
+  bottom: 0;
+  border-top: none;
+}
+
+.start-screen, .game-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  z-index: 20;
+}
+
+.start-screen h2, .game-over h2 {
+  color: #333;
+  margin: 0 0 15px 0;
+  font-size: 1.8em;
+}
+
+.start-screen p, .game-over p {
+  color: #666;
+  margin: 0 0 20px 0;
+  font-size: 1.1em;
+}
+
+.game-over button {
+  background: #FF6B6B;
   color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1.1em;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.game-over button:hover {
+  background: #FF5252;
+  transform: scale(1.05);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.instructions {
+  margin-top: 20px;
+  padding: 20px;
+  background: #F8F9FA;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.instructions p {
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 10px 0;
+}
+
+.instructions ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #666;
+}
+
+.instructions li {
+  margin: 5px 0;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .game-container {
+    margin: 10px;
+    padding: 15px;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .game-area {
+    width: 300px;
+    height: 400px;
+  }
+  
+  .header h1 {
+    font-size: 2em;
+  }
+  
+  .score {
+    font-size: 1.2em;
   }
 }
